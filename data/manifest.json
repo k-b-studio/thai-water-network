@@ -1,0 +1,122 @@
+{
+ "generated": "2026-10-06",
+ "note": "สำรองข้อมูลของหน้า เครือข่ายหน่วยงานน้ำและภัยพิบัติ และ กฎหมายน้ำและภัยพิบัติ JSON = ข้อมูลครบทุกฟิลด์ CSV = ตารางแบน (UTF-8 มี BOM เปิดใน Excel ได้)",
+ "files": [
+  {
+   "name": "all-data.json",
+   "bytes": 505661
+  },
+  {
+   "name": "law-agency-matrix.csv",
+   "bytes": 140109,
+   "rows": 178
+  },
+  {
+   "name": "law-agency-matrix.json",
+   "bytes": 72569
+  },
+  {
+   "name": "law-file-index.csv",
+   "bytes": 191678,
+   "rows": 152
+  },
+  {
+   "name": "law-file-index.json",
+   "bytes": 218918
+  },
+  {
+   "name": "law-findings.csv",
+   "bytes": 30404,
+   "rows": 27
+  },
+  {
+   "name": "law-findings.json",
+   "bytes": 26276
+  },
+  {
+   "name": "law-folders.csv",
+   "bytes": 3922,
+   "rows": 11
+  },
+  {
+   "name": "law-folders.json",
+   "bytes": 4068
+  },
+  {
+   "name": "law-hierarchy.csv",
+   "bytes": 5182,
+   "rows": 3
+  },
+  {
+   "name": "law-hierarchy.json",
+   "bytes": 5146
+  },
+  {
+   "name": "law-instruments.csv",
+   "bytes": 100007,
+   "rows": 133
+  },
+  {
+   "name": "law-instruments.json",
+   "bytes": 59363
+  },
+  {
+   "name": "law-missing.csv",
+   "bytes": 9080,
+   "rows": 15
+  },
+  {
+   "name": "law-missing.json",
+   "bytes": 9255
+  },
+  {
+   "name": "law-ocr-errors.csv",
+   "bytes": 1793,
+   "rows": 8
+  },
+  {
+   "name": "law-ocr-errors.json",
+   "bytes": 1866
+  },
+  {
+   "name": "law-series.csv",
+   "bytes": 5172,
+   "rows": 13
+  },
+  {
+   "name": "law-series.json",
+   "bytes": 5459
+  },
+  {
+   "name": "law-songkhla-timeline.csv",
+   "bytes": 4694,
+   "rows": 12
+  },
+  {
+   "name": "law-songkhla-timeline.json",
+   "bytes": 4866
+  },
+  {
+   "name": "network-groups.json",
+   "bytes": 800
+  },
+  {
+   "name": "network-links.csv",
+   "bytes": 28663,
+   "rows": 83
+  },
+  {
+   "name": "network-links.json",
+   "bytes": 13831
+  },
+  {
+   "name": "network-nodes.csv",
+   "bytes": 63979,
+   "rows": 53
+  },
+  {
+   "name": "network-nodes.json",
+   "bytes": 73636
+  }
+ ]
+}
