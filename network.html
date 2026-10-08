@@ -159,6 +159,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 .zbtns{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
 .zb{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:var(--shadow)}
 .zb:hover{background:var(--surface2)}
+.zb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* full screen (the ⤢ button): the diagram and its detail panel fill the screen */
+.main.is-fs{position:fixed;inset:0;z-index:60;margin:0;padding:12px;background:var(--bg);grid-template-rows:minmax(0,1fr);align-items:stretch;--stage-h:calc(100dvh - 24px)}
+@media (min-width:901px){.main.is-fs .panel{top:0}}
+@media (max-width:900px){.main.is-fs{padding:0;--stage-h:100dvh}.main.is-fs .stage{border:0;border-radius:0;box-shadow:none}}
 .tip{position:absolute;z-index:5;max-width:300px;min-width:200px;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
 .tip.on{opacity:1;transform:none}
 .tip b{font-weight:600;font-size:14px;display:block;margin-bottom:2px}
@@ -453,7 +458,7 @@ html[data-year="2569"] [data-fy="2570"],html[data-year="2570"] [data-fy="2569"]{
     <div class="stage">
       <svg id="svg" role="img" aria-label="แผนภาพเครือข่ายหน่วยงานด้านน้ำและภัยพิบัติ แยกสีตามสังกัด เชื่อมกับแผนงานบูรณาการบริหารจัดการทรัพยากรน้ำ"></svg>
       <div class="stagetag" id="stagetag"></div>
-      <div class="zbtns"><button class="zb" id="zin" type="button" aria-label="ซูมเข้า">+</button><button class="zb" id="zout" type="button" aria-label="ซูมออก">−</button><button class="zb" id="zfit" type="button" aria-label="ดูทั้งหมด" title="ดูทั้งหมด">⤢</button></div>
+      <div class="zbtns"><button class="zb" id="zin" type="button" aria-label="ซูมเข้า">+</button><button class="zb" id="zout" type="button" aria-label="ซูมออก">−</button><button class="zb" id="zfs" type="button" aria-label="ดูแผนภาพเต็มจอ" title="ดูแผนภาพเต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
       <div class="tip" id="tip" role="tooltip"></div>
       <div class="hint">ชี้ที่วงกลมเพื่อดูสรุป · คลิกเพื่อดูรายละเอียด · เลื่อนล้อเมาส์เพื่อซูม</div>
     </div>
@@ -1122,13 +1127,15 @@ var rs=document.getElementById('role');ROLES.forEach(function(r){var o=document.
 rs.onchange=function(){state.role=rs.value;refresh()};
 document.getElementById('t2').onchange=function(e){state.t2=e.target.checked;refresh()};
 document.querySelectorAll('[data-e]').forEach(function(c){c.onchange=function(){state['e_'+c.getAttribute('data-e')]=c.checked;refresh()}});
-function fit(core){
+function fit(core,dry){
   var xs=NODES.map(function(n){return n.x}),ys=NODES.map(function(n){return n.y});
   var x0=Math.min.apply(null,xs)-90,x1=Math.max.apply(null,xs)+90,y0=Math.min.apply(null,ys)-70,y1=Math.max.apply(null,ys)+80;
   var r=svg.node().getBoundingClientRect(),vw=r.width||W0,vh=r.height||H0;
   var k=Math.min(vw/(x1-x0),vh/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
   if(core){k*=1.9;cx=byId.H0.x;cy=byId.H0.y}
-  svg.call(zoom.transform,d3.zoomIdentity.translate(vw/2-cx*k,vh/2-cy*k).scale(k));
+  var t=d3.zoomIdentity.translate(vw/2-cx*k,vh/2-cy*k).scale(k);
+  if(!dry)svg.call(zoom.transform,t);
+  return t;
 }
 function focusOn(n){var k=1.5,r=svg.node().getBoundingClientRect(),vw=r.width||W0,vh=r.height||H0,cy=window.matchMedia('(max-width:900px)').matches?vh*0.28:vh/2;userZoomed=true;svg.transition().duration(450).call(zoom.transform,d3.zoomIdentity.translate(vw/2-n.x*k,cy-n.y*k).scale(k))}
 document.getElementById('reset').onclick=function(){state.sel=null;state.role='';rs.value='';state.groups={};legend.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});overview();refresh();closeSheet();svg.transition().duration(400).call(zoom.transform,fitT)};
@@ -1212,14 +1219,46 @@ function closeSheet(){panel.classList.remove('open','tall');if(mqSheet.matches)p
 function sheetTitle(n){el('sheet-t').textContent=n?n.n:'รายละเอียด'}
 el('sheet-x').onclick=function(){state.sel=null;overview();refresh();closeSheet()};
 el('sheet-up').onclick=function(){panel.classList.toggle('tall')};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))el('sheet-x').click()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel.classList.contains('open'))el('sheet-x').click();else if(fsFake)fsToggle()});
 function syncPanelMode(){if(mqSheet.matches){if(!panel.classList.contains('open'))panel.setAttribute('aria-hidden','true')}else{panel.setAttribute('aria-hidden','false');panel.classList.remove('open','tall')}}
 syncPanelMode();
 (mqSheet.addEventListener?mqSheet.addEventListener('change',syncPanelMode):mqSheet.addListener(syncPanelMode));
 document.addEventListener('click',function(e){document.querySelectorAll('details.pop[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});
 el('zin').onclick=function(){svg.transition().duration(250).call(zoom.scaleBy,1.5)};
 el('zout').onclick=function(){svg.transition().duration(250).call(zoom.scaleBy,1/1.5)};
-el('zfit').onclick=function(){userZoomed=false;fit();fitT=d3.zoomTransform(svg.node())};
+// ⤢ shows the diagram and its detail panel on the whole screen. Where the page cannot use the
+// Fullscreen API (iPhone Safari, or a frame without allowfullscreen) the box is pinned over the
+// page instead, and the site shell (index.html) is asked to hide its header.
+var fsBox=document.querySelector('.main'),fsBtn=el('zfs'),fsFake=false,fsUntil=0,fsW=0,fsH=0;
+var FS_ICON={on:'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',off:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'};
+function fsOn(){return fsFake||(document.fullscreenElement||document.webkitFullscreenElement)===fsBox}
+function fsToggle(){
+  if(fsOn()){if(fsFake){fsFake=false;fsSync()}else(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  var req=fsBox.requestFullscreen||fsBox.webkitRequestFullscreen;
+  if(req&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){var p=req.call(fsBox);if(p&&p.catch)p.catch(function(){fsFake=true;fsSync()})}
+  else{fsFake=true;fsSync()}
+}
+function fsSync(){
+  var on=fsOn(),lab=on?'ออกจากโหมดเต็มจอ':'ดูแผนภาพเต็มจอ';
+  fsBox.classList.toggle('is-fs',on);
+  fsBtn.querySelector('path').setAttribute('d',on?FS_ICON.on:FS_ICON.off);fsBtn.setAttribute('aria-label',lab);fsBtn.title=lab;
+  if(window.parent!==window){try{window.parent.postMessage({fs:fsFake},'*')}catch(e){}}
+  fsUntil=performance.now()+1000;
+}
+// When the toggle resizes the box, keep the zoom level and the point at the centre, so going in
+// and out of full screen returns to the same view. A view still at its fitted position is fitted
+// again to the new size instead.
+function fsResized(w,h){
+  var t=d3.zoomTransform(svg.node()),atFit=fitT&&t.k===fitT.k&&t.x===fitT.x&&t.y===fitT.y;
+  fitT=fit(mqSheet.matches,true);
+  if(atFit){svg.call(zoom.transform,fitT);return}
+  var c=t.invert([fsW/2,fsH/2]);
+  svg.call(zoom.transform,d3.zoomIdentity.translate(w/2-c[0]*t.k,h/2-c[1]*t.k).scale(t.k));
+}
+fsBtn.onclick=fsToggle;
+document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
+addEventListener('message',function(e){if(e.source===window.parent&&e.data&&e.data.fs===false&&fsFake)fsToggle()});
+if(window.ResizeObserver)new ResizeObserver(function(en){var r=en[0].contentRect;if(r.width&&r.height&&fsW&&fsH&&(r.width!==fsW||r.height!==fsH)&&performance.now()<fsUntil)fsResized(r.width,r.height);fsW=r.width;fsH=r.height}).observe(svg.node());
 var rzT;window.addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){if(!el('v-graph').hidden&&!userZoomed){fit(mqSheet.matches);fitT=d3.zoomTransform(svg.node())}},150)});
 
 function graphFocus(id){var n=byId[id];if(!n)return;setTab('graph');if(n.tier===2&&!state.t2){el('t2').checked=true;state.t2=true}if((n.kind==='law'||n.lawOnly)&&!state.e_law){document.querySelector('[data-e="law"]').checked=true;state.e_law=true}select(id);focusOn(n)}

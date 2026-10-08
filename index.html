@@ -44,6 +44,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
 .data td:first-child{white-space:nowrap;font-size:12.5px}
 .tw{overflow-x:auto}
 [hidden]{display:none!important}
+body.fs .bar{display:none}
 @media (max-width:640px){.bar{padding:6px 10px;gap:4px}.brand{flex-basis:100%;font-size:14px}.brand small{display:none}.tabs{width:100%;flex-wrap:nowrap;gap:2px}.tabs a{flex:auto;text-align:center;padding:6px 6px;font-size:12.5px}.data th:nth-child(2),.data td:nth-child(2){min-width:220px}}
 
 /* redesign: masthead */
@@ -70,7 +71,7 @@ iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(
   </nav>
 </header>
 <main>
-  <iframe id="f-network" title="เครือข่ายหน่วยงานน้ำและภัยพิบัติ" hidden></iframe>
+  <iframe id="f-network" title="เครือข่ายหน่วยงานน้ำและภัยพิบัติ" allowfullscreen hidden></iframe>
   <iframe id="f-laws" title="กฎหมายน้ำและภัยพิบัติ" hidden></iframe>
   <section class="data" id="v-data" hidden>
    <div class="in">
@@ -140,10 +141,11 @@ function route(){
     fr[k].hidden=!show;
   });
   dv.hidden=(r!=='data');
+  if(r!=='network'&&document.body.classList.contains('fs')){document.body.classList.remove('fs');try{fr.network.contentWindow.postMessage({fs:false},'*')}catch(e){}}
   for(var i=0;i<links.length;i++){var on=links[i].getAttribute('data-r')===r;if(on)links[i].setAttribute('aria-current','page');else links[i].removeAttribute('aria-current')}
   document.title=TITLES[r]+' | เครือข่ายหน่วยงานน้ำและภัยพิบัติ 2569–2570';
 }
-window.addEventListener('message',function(e){if(e.source===fr.network.contentWindow&&e.data&&e.data.route==='laws'){location.hash='#laws';return}if(e.source===fr.network.contentWindow&&e.data&&/^(2569|2570)$/.test(e.data.fyChanged)){try{history.replaceState(null,'','#network/'+e.data.fyChanged)}catch(x){}}});
+window.addEventListener('message',function(e){if(e.source===fr.network.contentWindow&&e.data&&typeof e.data.fs==='boolean'){document.body.classList.toggle('fs',e.data.fs);return}if(e.source===fr.network.contentWindow&&e.data&&e.data.route==='laws'){location.hash='#laws';return}if(e.source===fr.network.contentWindow&&e.data&&/^(2569|2570)$/.test(e.data.fyChanged)){try{history.replaceState(null,'','#network/'+e.data.fyChanged)}catch(x){}}});
 window.addEventListener('hashchange',route);
 route();
 })();
