@@ -7,12 +7,14 @@
 <link rel="canonical" href="https://kbstudio.space/thai-water-network/#laws">
 <script>if(window.top!==window.self)document.documentElement.classList.add('embedded')</script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Thai:wght@600;700&display=swap">
 <style>
 html.embedded h1{display:none}
 html.embedded header.top{padding-block:14px 6px}
 html.embedded header.top .eyebrow{margin:0}
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
 
 /* Layout: one column reading page with a sticky tab bar; wide tables and diagrams scroll inside their own frames.
    Palette: cool slate paper, ink, a single teal for structure, four muted marks for how sure each citation is. */
@@ -159,6 +161,15 @@ footer{margin-top:36px;color:var(--ink3);font-size:12.5px;max-width:80ch}
   details.ins .body{padding-left:18px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* redesign: laws - align with the network page (same paper tone, serif headings, bigger touch targets) */
+:root{--bg:#f3f6f5;--line:#d2dcd9;--font-head:"Noto Serif Thai","IBM Plex Sans Thai",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d161a;--line:#2a3b43}}
+:root[data-theme="dark"]{--bg:#0d161a;--line:#2a3b43}
+header.top h1,.h2,h2,h3.h3{font-family:var(--font-head)}
+nav.tabs button{padding:13px 14px 10px;min-height:44px}
+details.ins{border-radius:10px}
+@media (max-width:640px){nav.tabs button{padding:13px 12px 10px}}
 </style>
 
 <div class="wrap">

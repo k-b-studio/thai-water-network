@@ -1,10 +1,10 @@
 {
- "generated": "2026-10-06",
- "note": "สำรองข้อมูลของหน้า เครือข่ายหน่วยงานน้ำและภัยพิบัติ และ กฎหมายน้ำและภัยพิบัติ JSON = ข้อมูลครบทุกฟิลด์ CSV = ตารางแบน (UTF-8 มี BOM เปิดใน Excel ได้)",
+ "generated": "2026-10-07",
+ "note": "สำรองข้อมูลของหน้า เครือข่ายหน่วยงานน้ำและภัยพิบัติ (ปีงบประมาณ 2569 และ 2570) และ กฎหมายน้ำและภัยพิบัติ JSON = ข้อมูลครบทุกฟิลด์ CSV = ตารางแบน (UTF-8 มี BOM เปิดใน Excel ได้) ไฟล์ network-nodes/network-links ที่ไม่มีเลขปีคือปี 2570",
  "files": [
   {
    "name": "all-data.json",
-   "bytes": 505661
+   "bytes": 735485
   },
   {
    "name": "law-agency-matrix.csv",
@@ -97,8 +97,26 @@
    "bytes": 4866
   },
   {
+   "name": "network-compare-2569-2570.csv",
+   "bytes": 19610,
+   "rows": 48
+  },
+  {
+   "name": "network-compare-2569-2570.json",
+   "bytes": 30115
+  },
+  {
    "name": "network-groups.json",
    "bytes": 800
+  },
+  {
+   "name": "network-links-2569.csv",
+   "bytes": 28108,
+   "rows": 80
+  },
+  {
+   "name": "network-links-2569.json",
+   "bytes": 13921
   },
   {
    "name": "network-links.csv",
@@ -108,6 +126,15 @@
   {
    "name": "network-links.json",
    "bytes": 13831
+  },
+  {
+   "name": "network-nodes-2569.csv",
+   "bytes": 164910,
+   "rows": 53
+  },
+  {
+   "name": "network-nodes-2569.json",
+   "bytes": 179667
   },
   {
    "name": "network-nodes.csv",
