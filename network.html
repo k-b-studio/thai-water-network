@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700&display=swap">
 <style>
 html.embedded .site-title{display:none}
-@media (min-width:901px){html.embedded .topbar .wrap{flex-wrap:nowrap;padding-block:6px}html.embedded .nav{width:auto;flex:1 1 0;min-width:0;margin-top:0}html.embedded .yr{margin-left:auto;order:2}html.embedded{--stage-h:clamp(480px,calc(100dvh - 236px),900px)}}
+@media (min-width:901px){html.embedded .topbar .wrap{flex-wrap:nowrap;padding-block:6px}html.embedded .nav{width:auto;flex:1 1 0;min-width:0;margin-top:0}html.embedded .yr{margin-left:auto;order:2}html.embedded{--stage-h:clamp(480px,calc(100dvh - 104px),900px)}}
 :root{
   --bg:#f3f6f5; --surface:#ffffff; --surface2:#e8efed; --ink:#10222b; --muted:#4a5f69; --line:#d2dcd9;
   --accent:#0a6a85; --accent-ink:#ffffff; --accent-soft:#dcedf2;
@@ -27,7 +27,7 @@ html.embedded .site-title{display:none}
   --shadow:0 1px 2px rgba(16,34,43,.08),0 4px 14px rgba(16,34,43,.06);
   --font-ui:'IBM Plex Sans Thai','Sarabun','Noto Sans Thai','Tahoma',sans-serif;
   --font-head:'Noto Serif Thai','IBM Plex Sans Thai','Tahoma',serif;
-  --stage-h:clamp(480px,calc(100dvh - 282px),900px);
+  --stage-h:clamp(480px,calc(100dvh - 150px),900px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -136,24 +136,42 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 
 /* ---- graph view ---- */
 #v-graph{position:relative}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.search{flex:1 1 240px;max-width:380px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
-.sel-role{flex:0 1 260px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
-.pop{position:relative}
+#v-graph.view{padding-bottom:16px}
+/* search and filters live behind one button on the diagram, so the diagram gets the space */
+.sbar{position:absolute;left:10px;top:10px;right:62px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:none}
+.pop{position:relative;pointer-events:auto}
 .pop>summary{list-style:none;cursor:pointer}
 .pop>summary::-webkit-details-marker{display:none}
-.pop-body{position:absolute;left:0;top:calc(100% + 6px);z-index:35;min-width:280px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 36px rgba(0,0,0,.2);padding:12px 14px;display:grid;gap:2px}
-.pop-body h4{margin:6px 0 2px;font-size:12.5px;color:var(--muted);font-weight:600}
-.legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fbtn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 14px 6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;box-shadow:var(--shadow);-webkit-user-select:none;user-select:none}
+.fbtn:hover{background:var(--surface2)}
+.fbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;flex:none}
+.fbtn.on,.pop[open]>.fbtn{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.fcount{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.fpanel{position:absolute;left:0;top:calc(100% + 8px);width:min(520px,calc(100vw - 52px));max-height:calc(var(--stage-h) - 72px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 36px rgba(0,0,0,.28);padding:12px 14px 12px}
+.fpanel h4{margin:12px 0 6px;font-size:12.5px;color:var(--muted);font-weight:600}
+.fpanel h4 small{font-weight:400;font-size:12px}
+.fq{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
+.search,.sel-role{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:42px;font-size:16px}
+.sel-role{padding-inline:10px}
+.fl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.fl .chk{white-space:normal;line-height:1.35;min-height:36px}
+.fp-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.fp-foot .btn[disabled]{opacity:.45;cursor:default;background:var(--surface)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;margin:4px 0 6px}
+.ck button{display:flex;align-items:center;gap:7px;text-align:left;background:none;border:0;border-radius:8px;padding:4px 6px;margin-left:-6px;cursor:pointer;font-size:13px;line-height:1.3;color:var(--ink);min-height:32px}
+.ck button:hover{background:var(--surface2)}
+.ck button i{width:10px;height:10px;border-radius:50%;flex:none}
+.ck button[aria-pressed="true"]{background:var(--surface2);font-weight:600}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 9px;cursor:pointer;min-height:34px;white-space:nowrap}
 .chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .chip[aria-pressed="true"]{border-color:var(--ink);background:var(--surface2);font-weight:600}
 .chip b{font-weight:500;color:var(--muted)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:14px;align-items:start}
 .stage{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;height:var(--stage-h);box-shadow:var(--shadow)}
-.stage svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.stage svg:active{cursor:grabbing}
-.stagetag{position:absolute;left:10px;top:10px;z-index:3;font-size:12.5px;color:var(--ink);background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px 12px;pointer-events:none;max-width:calc(100% - 80px)}
+.stage>svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.stage>svg:active{cursor:grabbing}
+.stagetag{min-width:0;font-size:12.5px;color:var(--ink);background:color-mix(in srgb,var(--surface) 90%,transparent);border:1px solid var(--line);border-radius:999px;padding:3px 12px;pointer-events:none;max-width:100%}
 .stagetag b{font-variant-numeric:tabular-nums}
 .hint{position:absolute;left:10px;bottom:10px;font-size:12.5px;color:var(--muted);background:color-mix(in srgb,var(--surface) 88%,transparent);padding:3px 10px;border-radius:8px;pointer-events:none;max-width:calc(100% - 20px)}
 .zbtns{position:absolute;right:10px;top:10px;z-index:3;display:flex;flex-direction:column;gap:6px}
@@ -302,8 +320,7 @@ td ul{margin:0;padding-left:16px}
 /* ---- responsive ---- */
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.top2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
-  :root{--stage-h:clamp(420px,calc(100dvh - 270px),760px)}
-  .legend{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  :root{--stage-h:clamp(420px,calc(100dvh - 150px),1100px)}
   .main{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr)}
   .panel{position:fixed;inset:auto 0 0 0;top:auto;z-index:50;max-height:62dvh;border-radius:18px 18px 0 0;border-bottom:0;padding:0 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.28);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s,max-height .2s}
@@ -316,6 +333,9 @@ td ul{margin:0;padding-left:16px}
   .sheetbar button:hover{background:var(--surface2)}
   .panel h2{margin-top:12px}
   .hint{display:none}
+  .sbar{position:static;display:block}
+  .sbar>.pop{position:absolute;left:10px;top:10px;z-index:4}
+  .stagetag{position:absolute;left:10px;bottom:10px;z-index:3;max-width:calc(100% - 20px)}
   .db-axis,.db-row{grid-template-columns:minmax(0,1fr)}
   .db-axis>span:first-child,.db-axis>span:last-child{display:none}
 }
@@ -331,11 +351,8 @@ td ul{margin:0;padding-left:16px}
   .topbar .wrap{padding-top:6px}
   .kpis{gap:10px}
   .kpi{padding:12px 13px}
-  .pop{position:static}
-  .pop-body{left:0;right:0;top:auto;margin-top:6px;min-width:0}
-  .search{max-width:none;flex:1 1 130px}
-  .sel-role{flex:1 1 150px}
-  .tools .btn{padding:8px 10px}
+  .fq,.fl{grid-template-columns:minmax(0,1fr)}
+  .fl .chk{min-height:34px}
   table{min-width:0}
   th{white-space:normal;line-height:1.35}
   th,td{padding:10px 8px}
@@ -435,30 +452,34 @@ html[data-year="2569"] [data-fy="2570"],html[data-year="2570"] [data-fy="2569"]{
   <div class="diffbox" id="diffbox"></div>
 </section>
 <section id="v-graph" class="view" hidden>
-  <div class="tools">
-    <input type="search" id="q" class="search" list="names" placeholder="ค้นหาหน่วยงาน" aria-label="ค้นหาหน่วยงาน"><datalist id="names"></datalist>
-    <select id="role" class="sel-role" aria-label="เน้นตามบทบาท"><option value="">บทบาท: ทั้งหมด</option></select>
-    <details class="pop" id="pop-lines">
-      <summary class="btn">ชนิดเส้นและชั้นข้อมูล</summary>
-      <div class="pop-body">
-        <h4>แสดงหน่วยงาน</h4>
-        <label class="chk"><input type="checkbox" id="t2" checked> หน่วยงานรอง (วงกลวง)</label>
-        <h4>ชนิดเส้น</h4>
-        <label class="chk"><input type="checkbox" data-e="plan" checked><span class="sw"></span>แผนบูรณาการน้ำ</label>
-        <label class="chk"><input type="checkbox" data-e="fn" checked><span class="sw fn"></span>กลุ่มภารกิจ</label>
-        <label class="chk"><input type="checkbox" data-e="link" checked><span class="sw link"></span>โครงการ/ประเด็นร่วม</label>
-        <label class="chk"><input type="checkbox" data-e="fund" checked><span class="sw fund"></span>เงินอุดหนุน/งบสำรอง</label>
-        <label class="chk"><input type="checkbox" data-e="law" checked><span class="sw law"></span>กฎหมายที่ให้อำนาจ</label>
-      </div>
-    </details>
-    <button class="btn" id="reset" type="button">รีเซ็ตมุมมอง</button>
-  </div>
-  <div class="legend" id="legend" aria-label="กรองตามสังกัด (แตะเพื่อเน้น)"></div>
   <div class="main">
     <div class="stage">
       <svg id="svg" role="img" aria-label="แผนภาพเครือข่ายหน่วยงานด้านน้ำและภัยพิบัติ แยกสีตามสังกัด เชื่อมกับแผนงานบูรณาการบริหารจัดการทรัพยากรน้ำ"></svg>
-      <div class="stagetag" id="stagetag"></div>
-      <div class="zbtns"><button class="zb" id="zin" type="button" aria-label="ซูมเข้า">+</button><button class="zb" id="zout" type="button" aria-label="ซูมออก">−</button><button class="zb" id="zfs" type="button" aria-label="ดูแผนภาพเต็มจอ" title="ดูแผนภาพเต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+      <div class="sbar">
+        <details class="pop" id="fpop">
+          <summary class="fbtn" id="fbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M6.5 12h11M10 18h4"/></svg>ค้นหาและกรอง<span class="fcount" id="fcount" hidden></span></summary>
+          <div class="fpanel" role="group" aria-label="ค้นหาและกรองแผนภาพ">
+            <div class="fq">
+              <input type="search" id="q" class="search" list="names" placeholder="ค้นหาหน่วยงาน" aria-label="ค้นหาหน่วยงาน" enterkeyhint="search" autocomplete="off"><datalist id="names"></datalist>
+              <select id="role" class="sel-role" aria-label="เน้นตามบทบาท"><option value="">บทบาท: ทั้งหมด</option></select>
+            </div>
+            <h4>สังกัด <small>· แตะเพื่อเน้น เลือกได้หลายสังกัด</small></h4>
+            <div class="legend" id="legend" role="group" aria-label="กรองตามสังกัด (แตะเพื่อเน้น)"></div>
+            <h4>ชั้นข้อมูลและชนิดเส้น</h4>
+            <div class="fl">
+              <label class="chk"><input type="checkbox" id="t2" checked> หน่วยงานรอง (วงกลวง)</label>
+              <label class="chk"><input type="checkbox" data-e="plan" checked><span class="sw"></span>แผนบูรณาการน้ำ</label>
+              <label class="chk"><input type="checkbox" data-e="fn" checked><span class="sw fn"></span>กลุ่มภารกิจ</label>
+              <label class="chk"><input type="checkbox" data-e="link" checked><span class="sw link"></span>โครงการ/ประเด็นร่วม</label>
+              <label class="chk"><input type="checkbox" data-e="fund" checked><span class="sw fund"></span>เงินอุดหนุน/งบสำรอง</label>
+              <label class="chk"><input type="checkbox" data-e="law" checked><span class="sw law"></span>กฎหมายที่ให้อำนาจ</label>
+            </div>
+            <div class="fp-foot"><button class="btn" id="fclear" type="button" disabled>ล้างตัวกรอง</button><button class="btn primary" id="fdone" type="button">เสร็จ</button></div>
+          </div>
+        </details>
+        <div class="stagetag" id="stagetag"></div>
+      </div>
+      <div class="zbtns"><button class="zb" id="zin" type="button" aria-label="ซูมเข้า">+</button><button class="zb" id="zout" type="button" aria-label="ซูมออก">−</button><button class="zb" id="reset" type="button" aria-label="รีเซ็ตมุมมอง" title="รีเซ็ตมุมมอง"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5M3.5 3.5v5h5"/></svg></button><button class="zb" id="zfs" type="button" aria-label="ดูแผนภาพเต็มจอ" title="ดูแผนภาพเต็มจอ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
       <div class="tip" id="tip" role="tooltip"></div>
       <div class="hint">ชี้ที่วงกลมเพื่อดูสรุป · คลิกเพื่อดูรายละเอียด · เลื่อนล้อเมาส์เพื่อซูม</div>
     </div>
@@ -519,7 +540,7 @@ html[data-year="2569"] [data-fy="2570"],html[data-year="2570"] [data-fy="2569"]{
     <p>ชั้นกฎหมายเรียงใหม่จากโฟลเดอร์ กฎหมาย-ระเบียบ-ประกาศ (152 ไฟล์ ไม่นับไฟล์ซ้ำ 1 ไฟล์ จัดเป็นประเภทละโฟลเดอร์ ใช้ฉบับที่ใหม่ที่สุดของแต่ละเรื่องโดยดูจากข้อยกเลิกในตัวบทเอง ไม่ได้ตรวจกับเว็บราชกิจจาฯ) ตอนนี้มีกฎกระทรวงแบ่งส่วนราชการของกรมหลัก 12 กรมครบ และมีตัวฉบับ พ.ร.บ.ปรับปรุงฯ ๒๕๔๕ ซึ่งบอกว่ากรมใดอยู่กระทรวงใด ที่ยังขาดคือกรมที่ดิน กรมทรัพยากรทางทะเลและชายฝั่ง กรมป่าไม้ และกรมอุทยานฯ หน่วยงานที่ไม่ปรากฏชื่อในตัวบทจึงยังไม่ได้แปลว่าไม่มีหน้าที่ตามกฎหมาย เส้นห้าเส้นจากกรอบกฎหมายไปยังเป้าหมาย 5 ภารกิจตอบโต้ เยียวยา และงบกลาง เป็นการตีความของผู้วิเคราะห์ว่าเนื้อหาเกี่ยวกัน ไม่ใช่การอ้างถึงกันโดยตรงในเอกสาร ตารางมาตราและตัวบทเต็มอยู่ในหน้า กฎหมายน้ำและภัยพิบัติ</p>
     <p>เมื่ออ่านกฎกระทรวงรายกรมเทียบกัน พบภารกิจที่เขียนซ้อนกันอย่างน้อยห้าเรื่อง (ข้อความตามตัวบท ยังไม่ใช่ข้อสรุปว่าปฏิบัติซ้ำซ้อนจริง): การจัดสรรน้ำ (ชลประทาน ข้อ ๒(๑) · ทรัพยากรน้ำ ข้อ ๒(๑) ๗(๓) ๑๔(๖) · สทนช. ข้อ ๑๑(๒)) การอนุญาตใช้น้ำ (ระเบียบชลประทาน ๒๕๖๕ · สทนช. ข้อ ๑๑(๓) · ระบบน้ำบาดาล) การพยากรณ์และเตือนภัยกระจายอยู่ ๖ แห่ง (อุตุฯ ปภ. ทรัพยากรน้ำ สทนช. ชลประทาน และ สสน.) แผนที่ภาคของแต่ละกรมแบ่งไม่ตรงกัน (ชลประทาน 17 ภาค · ทรัพยากรน้ำ 10 · สทนช. 4 · น้ำบาดาล 6 · ปภ. 12 · พัฒนาที่ดิน 12) และน้ำใต้ดิน (ชลประทาน ข้อ ๒๑(๓) กับน้ำบาดาล) ตลอดจนการป้องกันน้ำท่วมและตลิ่ง (โยธาฯ · ชลประทาน · ทรัพยากรน้ำ) ส่วนข้อความฝั่งน้ำแทบไม่อ้างพ.ร.บ.ป้องกันและบรรเทาสาธารณภัย และข้อความฝั่ง ปภ. ไม่เอ่ยชื่อหน่วยงานน้ำ</p>
     <h2>สีสังกัดและการอ่านแผนภาพ</h2>
-    <p>แผนภาพใช้ 12 สีแทน 12 สังกัด ลำดับสีในแถบกรองด้านบนถูกเลือกให้สีที่อยู่ติดกันแยกจากกันได้ แม้ในผู้ที่เห็นสีไม่ครบ แต่ 12 สีพร้อมกันยากจะแยกได้ทุกคู่ จึงมีชื่อกลุ่มกำกับบนพื้นที่ของแต่ละสังกัด มีปุ่มกรองตามสังกัด และมีตารางหน่วยงานเป็นช่องทางเสริม</p>
+    <p>แผนภาพใช้ 12 สีแทน 12 สังกัด ลำดับสีในรายการสังกัดถูกเลือกให้สีที่อยู่ติดกันแยกจากกันได้ แม้ในผู้ที่เห็นสีไม่ครบ แต่ 12 สีพร้อมกันยากจะแยกได้ทุกคู่ จึงมีชื่อกลุ่มกำกับบนพื้นที่ของแต่ละสังกัด มีรายการสีในแผงข้างแผนภาพ มีปุ่มกรองตามสังกัดในเมนู "ค้นหาและกรอง" และมีตารางหน่วยงานเป็นช่องทางเสริม</p>
     <p>ขนาดตัวอักษรในแผนภาพปรับตามการซูม เมื่อภาพถูกย่อให้เห็นทั้งหมด จะแสดงชื่อเฉพาะกลุ่มภารกิจ กฎหมาย และหน่วยงานหลักที่ส่วนที่เกี่ยวข้องมากที่สุด ชื่อหน่วยงานอื่นจะปรากฏเมื่อซูมเข้า เมื่อเลือกหน่วยงานที่เชื่อมกัน หรือเมื่อกรองตามสังกัดหรือบทบาท</p>
   </div>
 </section>
@@ -948,6 +969,7 @@ function refresh(){
   nodeSel.classed('nb',function(n){return !!neigh&&!!neigh[n.id]}).classed('hit',function(n){return n.kind==='agency'&&((hasG&&!!state.groups[n.g])||(!!state.role&&n.roles.indexOf(state.role)>=0))});
   hullLab.style('opacity',function(g){return state.sel?.35:(hasG&&!state.groups[g]?.2:null)});
   drawHulls();
+  syncFilterBadge();
 }
 
 /* ---- panel ---- */
@@ -1009,6 +1031,7 @@ function renderRel(id){
 function overview(){
   var y=FY;
   pbody.innerHTML='<h2>อ่านแผนภาพนี้</h2><p>คลิกหรือแตะวงกลม รูปหกเหลี่ยม หรือกรอบกฎหมายเพื่อดูพันธกิจ งบปี '+y+' และหน่วยงานที่เชื่อมกัน</p>'+
+  '<h3>สีตามสังกัด · แตะเพื่อเน้น</h3><div class="ck" role="group" aria-label="สีตามสังกัด แตะเพื่อเน้น">'+(LEGORD||[]).map(function(g){return '<button type="button" data-grp="'+g+'" aria-pressed="'+(state.groups[g]?'true':'false')+'"><i style="background:var(--g-'+g+')"></i>'+esc(GROUPS[g].n)+'</button>'}).join('')+'</div>'+
   '<h3>รูปทรง</h3><div class="lg">'+
   '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" style="fill:var(--ink)"/></svg><span>วงทึบ = หน่วยงานหลัก</span></div>'+
   '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" class="ic" style="stroke-width:3"/></svg><span>วงกลวง = หน่วยงานรอง</span></div>'+
@@ -1112,33 +1135,74 @@ LEGORD.forEach(function(g){
   var cnt=NODES.filter(function(n){return n.g===g&&n.kind==='agency'&&!n.lawOnly}).length;
   var b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed','false');
   b.innerHTML='<i style="background:var(--g-'+g+')"></i>'+esc(GROUPS[g].n)+' <b>'+cnt+'</b>';
-  b.onclick=function(){state.groups[g]=!state.groups[g];b.setAttribute('aria-pressed',state.groups[g]?'true':'false');refresh()};
+  b.setAttribute('data-grp',g);
+  b.onclick=function(){toggleGroup(g)};
   legend.appendChild(b);
 });
+// The chips in the filter menu and the colour key in the side panel drive the same filter.
+function toggleGroup(g){
+  state.groups[g]=!state.groups[g];
+  document.querySelectorAll('[data-grp="'+g+'"]').forEach(function(b){b.setAttribute('aria-pressed',state.groups[g]?'true':'false')});
+  refresh();
+}
+pbody.addEventListener('click',function(e){var b=e.target.closest('[data-grp]');if(b)toggleGroup(b.getAttribute('data-grp'))});
+var fpop=document.getElementById('fpop'),qIn=document.getElementById('q');
 var dl=document.getElementById('names');
 NODES.forEach(function(n){var o=document.createElement('option');o.value=n.n;dl.appendChild(o)});
-document.getElementById('q').addEventListener('input',function(e){
+function findNode(v){return NODES.filter(function(n){return n.n===v})[0]||NODES.filter(function(n){return n.n.indexOf(v)>=0||n.s.indexOf(v)>=0})[0]}
+function goNode(m){
+  if(m.kind==='agency'&&m.tier===2&&!state.t2){document.getElementById('t2').checked=true;state.t2=true}
+  if((m.kind==='law'||m.lawOnly)&&!state.e_law){document.querySelector('[data-e="law"]').checked=true;state.e_law=true}
+  select(m.id);focusOn(m);
+}
+qIn.addEventListener('input',function(e){
   var v=e.target.value.trim();if(!v)return;
-  var m=NODES.filter(function(n){return n.n===v})[0]||NODES.filter(function(n){return n.n.indexOf(v)>=0||n.s.indexOf(v)>=0})[0];
-  if(m){if(m.kind==='agency'&&m.tier===2&&!state.t2){document.getElementById('t2').checked=true;state.t2=true}
-    if((m.kind==='law'||m.lawOnly)&&!state.e_law){document.querySelector('[data-e="law"]').checked=true;state.e_law=true}select(m.id);focusOn(m)}
+  var m=findNode(v);
+  if(m){goNode(m);if(m.n===v)fpop.open=false}  // a pick from the suggestion list closes the menu so the result shows
 });
+qIn.addEventListener('keydown',function(e){if(e.key==='Enter'){var v=qIn.value.trim(),m=v&&findNode(v);if(m){e.preventDefault();goNode(m);fpop.open=false}}});
 var rs=document.getElementById('role');ROLES.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent='เน้น: '+r;rs.appendChild(o)});
 rs.onchange=function(){state.role=rs.value;refresh()};
 document.getElementById('t2').onchange=function(e){state.t2=e.target.checked;refresh()};
 document.querySelectorAll('[data-e]').forEach(function(c){c.onchange=function(){state['e_'+c.getAttribute('data-e')]=c.checked;refresh()}});
+var EDGE_TYPES=['plan','fn','link','fund','law'];
+function activeFilters(){
+  var n=(state.role?1:0)+(state.t2?0:1);
+  for(var g in state.groups)if(state.groups[g])n++;
+  EDGE_TYPES.forEach(function(t){if(!state['e_'+t])n++});
+  return n;
+}
+// The count on the button tells you something is filtered even while the menu is closed.
+function syncFilterBadge(){
+  var n=activeFilters(),c=document.getElementById('fcount'),b=document.getElementById('fbtn');
+  c.hidden=!n;c.textContent=n;b.classList.toggle('on',n>0);
+  b.setAttribute('aria-label','ค้นหาและกรอง'+(n?' (ใช้ตัวกรองอยู่ '+n+' รายการ)':''));
+  document.getElementById('fclear').disabled=!n;
+}
+function clearFilters(){
+  state.role='';rs.value='';state.groups={};state.t2=true;document.getElementById('t2').checked=true;
+  EDGE_TYPES.forEach(function(t){state['e_'+t]=true});
+  document.querySelectorAll('[data-e]').forEach(function(c){c.checked=true});
+  document.querySelectorAll('[data-grp]').forEach(function(b){b.setAttribute('aria-pressed','false')});
+  qIn.value='';
+}
+document.getElementById('fclear').onclick=function(){clearFilters();refresh()};
+document.getElementById('fdone').onclick=function(){fpop.open=false;document.getElementById('fbtn').focus()};
+// Desktop: opening the menu puts the cursor in the search box. Phones skip this so the keyboard does not cover the menu.
+fpop.addEventListener('toggle',function(){if(fpop.open&&window.matchMedia('(hover:hover) and (pointer:fine)').matches)qIn.focus()});
 function fit(core,dry){
   var xs=NODES.map(function(n){return n.x}),ys=NODES.map(function(n){return n.y});
   var x0=Math.min.apply(null,xs)-90,x1=Math.max.apply(null,xs)+90,y0=Math.min.apply(null,ys)-70,y1=Math.max.apply(null,ys)+80;
   var r=svg.node().getBoundingClientRect(),vw=r.width||W0,vh=r.height||H0;
-  var k=Math.min(vw/(x1-x0),vh/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
+  var top=core?0:44;  // keep the strip under the filter button clear in the whole-network view
+  var k=Math.min(vw/(x1-x0),(vh-top)/(y1-y0)),cx=(x0+x1)/2,cy=(y0+y1)/2;
   if(core){k*=1.9;cx=byId.H0.x;cy=byId.H0.y}
-  var t=d3.zoomIdentity.translate(vw/2-cx*k,vh/2-cy*k).scale(k);
+  var t=d3.zoomIdentity.translate(vw/2-cx*k,top+(vh-top)/2-cy*k).scale(k);
   if(!dry)svg.call(zoom.transform,t);
   return t;
 }
 function focusOn(n){var k=1.5,r=svg.node().getBoundingClientRect(),vw=r.width||W0,vh=r.height||H0,cy=window.matchMedia('(max-width:900px)').matches?vh*0.28:vh/2;userZoomed=true;svg.transition().duration(450).call(zoom.transform,d3.zoomIdentity.translate(vw/2-n.x*k,cy-n.y*k).scale(k))}
-document.getElementById('reset').onclick=function(){state.sel=null;state.role='';rs.value='';state.groups={};legend.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});overview();refresh();closeSheet();svg.transition().duration(400).call(zoom.transform,fitT)};
+document.getElementById('reset').onclick=function(){state.sel=null;clearFilters();fpop.open=false;overview();refresh();closeSheet();svg.transition().duration(400).call(zoom.transform,fitT)};
 var fitT;
 fit();fitT=d3.zoomTransform(svg.node());
 tick();overview();refresh();
@@ -1219,7 +1283,7 @@ function closeSheet(){panel.classList.remove('open','tall');if(mqSheet.matches)p
 function sheetTitle(n){el('sheet-t').textContent=n?n.n:'รายละเอียด'}
 el('sheet-x').onclick=function(){state.sel=null;overview();refresh();closeSheet()};
 el('sheet-up').onclick=function(){panel.classList.toggle('tall')};
-document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(panel.classList.contains('open'))el('sheet-x').click();else if(fsFake)fsToggle()});
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(fpop.open){fpop.open=false;el('fbtn').focus();return}if(panel.classList.contains('open'))el('sheet-x').click();else if(fsFake)fsToggle()});
 function syncPanelMode(){if(mqSheet.matches){if(!panel.classList.contains('open'))panel.setAttribute('aria-hidden','true')}else{panel.setAttribute('aria-hidden','false');panel.classList.remove('open','tall')}}
 syncPanelMode();
 (mqSheet.addEventListener?mqSheet.addEventListener('change',syncPanelMode):mqSheet.addListener(syncPanelMode));
