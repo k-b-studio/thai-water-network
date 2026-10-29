@@ -1033,12 +1033,12 @@ function overview(){
   pbody.innerHTML='<h2>อ่านแผนภาพนี้</h2><p>คลิกหรือแตะวงกลม รูปหกเหลี่ยม หรือกรอบกฎหมายเพื่อดูพันธกิจ งบปี '+y+' และหน่วยงานที่เชื่อมกัน</p>'+
   '<h3>สีตามสังกัด · แตะเพื่อเน้น</h3><div class="ck" role="group" aria-label="สีตามสังกัด แตะเพื่อเน้น">'+(LEGORD||[]).map(function(g){return '<button type="button" data-grp="'+g+'" aria-pressed="'+(state.groups[g]?'true':'false')+'"><i style="background:var(--g-'+g+')"></i>'+esc(GROUPS[g].n)+'</button>'}).join('')+'</div>'+
   '<h3>รูปทรง</h3><div class="lg">'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" style="fill:var(--ink)"/></svg><span>วงทึบ = หน่วยงานหลัก</span></div>'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" class="ic" style="stroke-width:3"/></svg><span>วงกลวง = หน่วยงานรอง</span></div>'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" class="ic" style="stroke-dasharray:3 2;stroke-width:3"/></svg><span>วงกลวงเส้นประ = มีแต่ในตัวบท</span></div>'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><path d="M15 2L23 6.5V15.5L15 20L7 15.5V6.5Z" style="fill:var(--ink)"/></svg><span>หกเหลี่ยม = เป้าหมายของแผน</span></div>'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><path d="M15 2L25 11L15 20L5 11Z" class="ic" style="stroke-dasharray:3 2"/></svg><span>ข้าวหลามตัด = กลุ่มภารกิจ</span></div>'+
-  '<div><svg width="30" height="22" viewBox="0 0 30 22"><rect x="3" y="4" width="24" height="14" rx="4" class="ic"/></svg><span>กรอบมุมมน = กฎหมาย</span></div></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" style="fill:var(--ink)"/></svg><span>= หน่วยงานหลัก</span></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" class="ic" style="stroke-width:3"/></svg><span>= หน่วยงานรอง</span></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><circle cx="15" cy="11" r="8" class="ic" style="stroke-dasharray:3 2;stroke-width:3"/></svg><span>= มีแต่ในตัวบท</span></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><path d="M15 2L23 6.5V15.5L15 20L7 15.5V6.5Z" style="fill:var(--ink)"/></svg><span>= เป้าหมายของแผน</span></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><path d="M15 2L25 11L15 20L5 11Z" class="ic" style="stroke-dasharray:3 2"/></svg><span>= กลุ่มภารกิจ</span></div>'+
+  '<div><svg width="30" height="22" viewBox="0 0 30 22"><rect x="3" y="4" width="24" height="14" rx="4" class="ic"/></svg><span>= กฎหมาย</span></div></div>'+
   '<p class="src">ขนาดวงกลมอิงงบส่วนที่เกี่ยวข้องโดยตรง ไม่ใช่งบทั้งหน่วย ถ้าเอกสารไม่แยกตัวเลข วงจะเล็กสุด</p>'+
   '<h3>เมื่อเชื่อมกับกฎหมาย</h3><ul>'+lawOverview()+'</ul>'+
   '<div class="warn">เส้นแต่ละแบบมีระดับหลักฐานต่างกัน ดูแท็บ "วิธีอ่านและข้อจำกัด" ก่อนอ้างอิง</div>';
