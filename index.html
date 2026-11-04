@@ -59,6 +59,12 @@ body.fs .bar{display:none}
 .tabs a:focus-visible{outline-color:var(--mast-ink)}
 .data{font-size:14.5px}
 @media (max-width:640px){.bar{padding:6px 12px 0}.brand{flex-basis:100%;font-size:14.5px}.brand small{display:none}.tabs{width:100%;gap:0}.tabs a{flex:1 0 auto;padding:9px 12px 6px}}
+/* design revision 2026-11 */
+.data td:first-child{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.data td.dl{white-space:nowrap}
+.data td.dl .sz{color:var(--muted);font-size:12px}
+.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
+@media (max-width:640px){.bar{padding-top:4px}.brand{font-size:13.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.data td.dl{white-space:normal;min-width:120px}}
 </style>
 </head>
 <body>
@@ -76,45 +82,30 @@ body.fs .bar{display:none}
   <section class="data" id="v-data" hidden>
    <div class="in">
     <h2>ข้อมูลสำรอง (JSON และ CSV)</h2>
-    <p></p>
+    <p>ข้อมูลทุกตัวที่อยู่เบื้องหลังสองหน้า แต่ละชุดมีทั้ง CSV (เปิดใน Excel ได้ทันที) และ JSON (เก็บทุกฟิลด์) ซึ่งเป็นข้อมูลชุดเดียวกัน หน้าเว็บไม่ได้อ่านไฟล์เหล่านี้ตอนเปิด</p>
     <div class="tw"><table>
-      <thead><tr><th>ไฟล์</th><th>เนื้อหา</th><th class="num">แถว</th><th class="num">ขนาด</th></tr></thead>
+      <thead><tr><th>ชุดข้อมูล</th><th>เนื้อหา</th><th class="num">แถว</th><th>ดาวน์โหลด</th></tr></thead>
       <tbody>
-<tr><td><a href="data/all-data.json" download>all-data.json</a></td><td>ทุกอย่างรวมในไฟล์เดียว (เครือข่าย กฎหมาย ดัชนีไฟล์) เหมาะเป็นไฟล์สำรองหลัก</td><td class="num">—</td><td class="num">718 KB</td></tr>
-<tr><td><a href="data/network-compare-2569-2570.csv" download>network-compare-2569-2570.csv</a></td><td>เทียบงบ 2569 กับ 2570 รายหน่วยงานและรายเป้าหมายของแผนบูรณาการ (งบทั้งหน่วย ส่วนที่เกี่ยวข้อง การเปลี่ยนแปลง)</td><td class="num">48</td><td class="num">19 KB</td></tr>
-<tr><td><a href="data/network-compare-2569-2570.json" download>network-compare-2569-2570.json</a></td><td>เทียบงบ 2569 กับ 2570 รายหน่วยงานและรายเป้าหมายของแผนบูรณาการ (งบทั้งหน่วย ส่วนที่เกี่ยวข้อง การเปลี่ยนแปลง)</td><td class="num">—</td><td class="num">29 KB</td></tr>
-<tr><td><a href="data/network-groups.json" download>network-groups.json</a></td><td>รหัสกลุ่มสังกัด/กระทรวงกับชื่อที่แสดง</td><td class="num">—</td><td class="num">1 KB</td></tr>
-<tr><td><a href="data/network-links-2569.csv" download>network-links-2569.csv</a></td><td>ความเชื่อมโยงในแผนภาพ ปี 2569 (80 เส้น: ซ่อน 4 เส้นที่ไม่มีในปีนี้ เพิ่ม 1 เส้น) พร้อมคำอธิบายเส้นที่ปรับตัวเลขเป็นปี 2569</td><td class="num">80</td><td class="num">27 KB</td></tr>
-<tr><td><a href="data/network-links-2569.json" download>network-links-2569.json</a></td><td>ความเชื่อมโยงในแผนภาพ ปี 2569 (80 เส้น: ซ่อน 4 เส้นที่ไม่มีในปีนี้ เพิ่ม 1 เส้น) พร้อมคำอธิบายเส้นที่ปรับตัวเลขเป็นปี 2569</td><td class="num">—</td><td class="num">14 KB</td></tr>
-<tr><td><a href="data/network-links.csv" download>network-links.csv</a></td><td>ความเชื่อมโยงในแผนภาพ ปี 2570 (83 เส้น) แยกประเภท: แผนบูรณาการ โครงการร่วม เงินอุดหนุน กลุ่มภารกิจ</td><td class="num">83</td><td class="num">28 KB</td></tr>
-<tr><td><a href="data/network-links.json" download>network-links.json</a></td><td>ความเชื่อมโยงในแผนภาพ ปี 2570 (83 เส้น) แยกประเภท: แผนบูรณาการ โครงการร่วม เงินอุดหนุน กลุ่มภารกิจ</td><td class="num">—</td><td class="num">14 KB</td></tr>
-<tr><td><a href="data/network-nodes-2569.csv" download>network-nodes-2569.csv</a></td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2569 (53 รายการ) งบ รายการโครงการ อ้างอิงเล่ม/หน้า PDF ฐานของยอดรวม และหมายเหตุการอ่านตัวเลข (พันธกิจใช้ถ้อยคำจากเล่ม 2570)</td><td class="num">53</td><td class="num">161 KB</td></tr>
-<tr><td><a href="data/network-nodes-2569.json" download>network-nodes-2569.json</a></td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2569 (53 รายการ) งบ รายการโครงการ อ้างอิงเล่ม/หน้า PDF ฐานของยอดรวม และหมายเหตุการอ่านตัวเลข (พันธกิจใช้ถ้อยคำจากเล่ม 2570)</td><td class="num">—</td><td class="num">175 KB</td></tr>
-<tr><td><a href="data/network-nodes.csv" download>network-nodes.csv</a></td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2570 (53 รายการ) พร้อมพันธกิจ งบ และอ้างอิงเล่ม/หน้า</td><td class="num">53</td><td class="num">62 KB</td></tr>
-<tr><td><a href="data/network-nodes.json" download>network-nodes.json</a></td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2570 (53 รายการ) พร้อมพันธกิจ งบ และอ้างอิงเล่ม/หน้า</td><td class="num">—</td><td class="num">72 KB</td></tr>
-<tr><td><a href="data/law-agency-matrix.csv" download>law-agency-matrix.csv</a></td><td>ตารางหน่วยงาน × กฎหมาย แต่ละข้อมีมาตรา/ข้อ และระดับหลักฐาน (ภาพ / อนุมาน / OCR)</td><td class="num">178</td><td class="num">137 KB</td></tr>
-<tr><td><a href="data/law-agency-matrix.json" download>law-agency-matrix.json</a></td><td>ตารางหน่วยงาน × กฎหมาย แต่ละข้อมีมาตรา/ข้อ และระดับหลักฐาน (ภาพ / อนุมาน / OCR)</td><td class="num">—</td><td class="num">71 KB</td></tr>
-<tr><td><a href="data/law-file-index.csv" download>law-file-index.csv</a></td><td>ดัชนีไฟล์กฎหมาย 152 ไฟล์: ชื่อกฎหมาย ฉบับที่ ปี สถานะ รหัสไฟล์เดิม ราชกิจจาฯ เส้นทางไฟล์</td><td class="num">152</td><td class="num">187 KB</td></tr>
-<tr><td><a href="data/law-file-index.json" download>law-file-index.json</a></td><td>ดัชนีไฟล์กฎหมาย 152 ไฟล์: ชื่อกฎหมาย ฉบับที่ ปี สถานะ รหัสไฟล์เดิม ราชกิจจาฯ เส้นทางไฟล์</td><td class="num">—</td><td class="num">214 KB</td></tr>
-<tr><td><a href="data/law-findings.csv" download>law-findings.csv</a></td><td>ข้อค้นพบหลักจากการอ่านตัวบท รวมจุดที่อำนาจซ้อนกัน</td><td class="num">27</td><td class="num">30 KB</td></tr>
-<tr><td><a href="data/law-findings.json" download>law-findings.json</a></td><td>ข้อค้นพบหลักจากการอ่านตัวบท รวมจุดที่อำนาจซ้อนกัน</td><td class="num">—</td><td class="num">26 KB</td></tr>
-<tr><td><a href="data/law-folders.csv" download>law-folders.csv</a></td><td>โครงสร้างโฟลเดอร์ กฎหมาย-ระเบียบ-ประกาศ และจำนวนไฟล์</td><td class="num">11</td><td class="num">4 KB</td></tr>
-<tr><td><a href="data/law-folders.json" download>law-folders.json</a></td><td>โครงสร้างโฟลเดอร์ กฎหมาย-ระเบียบ-ประกาศ และจำนวนไฟล์</td><td class="num">—</td><td class="num">4 KB</td></tr>
-<tr><td><a href="data/law-hierarchy.csv" download>law-hierarchy.csv</a></td><td>ลำดับชั้นกฎหมาย: ระเบียบบริหารราชการแผ่นดิน → พ.ร.บ.ปรับปรุงฯ → กฎกระทรวงแบ่งส่วนราชการ</td><td class="num">3</td><td class="num">5 KB</td></tr>
-<tr><td><a href="data/law-hierarchy.json" download>law-hierarchy.json</a></td><td>ลำดับชั้นกฎหมาย: ระเบียบบริหารราชการแผ่นดิน → พ.ร.บ.ปรับปรุงฯ → กฎกระทรวงแบ่งส่วนราชการ</td><td class="num">—</td><td class="num">5 KB</td></tr>
-<tr><td><a href="data/law-instruments.csv" download>law-instruments.csv</a></td><td>การ์ดตัวบทหลักแต่ละฉบับ (ราชกิจจาฯ สาระสำคัญ ประเด็น)</td><td class="num">133</td><td class="num">98 KB</td></tr>
-<tr><td><a href="data/law-instruments.json" download>law-instruments.json</a></td><td>การ์ดตัวบทหลักแต่ละฉบับ (ราชกิจจาฯ สาระสำคัญ ประเด็น)</td><td class="num">—</td><td class="num">58 KB</td></tr>
-<tr><td><a href="data/law-missing.csv" download>law-missing.csv</a></td><td>ตัวบทที่ยังขาด เรียงตามความสำคัญต่อโจทย์</td><td class="num">15</td><td class="num">9 KB</td></tr>
-<tr><td><a href="data/law-missing.json" download>law-missing.json</a></td><td>ตัวบทที่ยังขาด เรียงตามความสำคัญต่อโจทย์</td><td class="num">—</td><td class="num">9 KB</td></tr>
-<tr><td><a href="data/law-ocr-errors.csv" download>law-ocr-errors.csv</a></td><td>ตัวอย่างที่ OCR อ่านผิดและต้องเทียบกับภาพ</td><td class="num">8</td><td class="num">2 KB</td></tr>
-<tr><td><a href="data/law-ocr-errors.json" download>law-ocr-errors.json</a></td><td>ตัวอย่างที่ OCR อ่านผิดและต้องเทียบกับภาพ</td><td class="num">—</td><td class="num">2 KB</td></tr>
-<tr><td><a href="data/law-series.csv" download>law-series.csv</a></td><td>แต่ละชุดกฎหมายมีฉบับไหน ฉบับใหม่สุด และฉบับที่ไม่พบ</td><td class="num">13</td><td class="num">5 KB</td></tr>
-<tr><td><a href="data/law-series.json" download>law-series.json</a></td><td>แต่ละชุดกฎหมายมีฉบับไหน ฉบับใหม่สุด และฉบับที่ไม่พบ</td><td class="num">—</td><td class="num">5 KB</td></tr>
-<tr><td><a href="data/law-songkhla-timeline.csv" download>law-songkhla-timeline.csv</a></td><td>ลำดับประกาศ คำสั่ง และข้อกำหนดชุดสถานการณ์ฉุกเฉินสงขลา ๒๕๖๘</td><td class="num">12</td><td class="num">5 KB</td></tr>
-<tr><td><a href="data/law-songkhla-timeline.json" download>law-songkhla-timeline.json</a></td><td>ลำดับประกาศ คำสั่ง และข้อกำหนดชุดสถานการณ์ฉุกเฉินสงขลา ๒๕๖๘</td><td class="num">—</td><td class="num">5 KB</td></tr>
+<tr><td>all-data</td><td>ทุกอย่างรวมในไฟล์เดียว (เครือข่าย กฎหมาย ดัชนีไฟล์) เหมาะเป็นไฟล์สำรองหลัก</td><td class="num">—</td><td class="dl"><a href="data/all-data.json" download>JSON</a> <span class="sz">718 KB</span></td></tr>
+<tr><td>network-compare-2569-2570</td><td>เทียบงบ 2569 กับ 2570 รายหน่วยงานและรายเป้าหมายของแผนบูรณาการ (งบทั้งหน่วย ส่วนที่เกี่ยวข้อง การเปลี่ยนแปลง)</td><td class="num">48</td><td class="dl"><a href="data/network-compare-2569-2570.csv" download>CSV</a> <span class="sz">19 KB</span> · <a href="data/network-compare-2569-2570.json" download>JSON</a> <span class="sz">29 KB</span></td></tr>
+<tr><td>network-groups</td><td>รหัสกลุ่มสังกัด/กระทรวงกับชื่อที่แสดง</td><td class="num">—</td><td class="dl"><a href="data/network-groups.json" download>JSON</a> <span class="sz">1 KB</span></td></tr>
+<tr><td>network-links-2569</td><td>ความเชื่อมโยงในแผนภาพ ปี 2569 (80 เส้น: ซ่อน 4 เส้นที่ไม่มีในปีนี้ เพิ่ม 1 เส้น) พร้อมคำอธิบายเส้นที่ปรับตัวเลขเป็นปี 2569</td><td class="num">80</td><td class="dl"><a href="data/network-links-2569.csv" download>CSV</a> <span class="sz">27 KB</span> · <a href="data/network-links-2569.json" download>JSON</a> <span class="sz">14 KB</span></td></tr>
+<tr><td>network-links</td><td>ความเชื่อมโยงในแผนภาพ ปี 2570 (83 เส้น) แยกประเภท: แผนบูรณาการ โครงการร่วม เงินอุดหนุน กลุ่มภารกิจ</td><td class="num">83</td><td class="dl"><a href="data/network-links.csv" download>CSV</a> <span class="sz">28 KB</span> · <a href="data/network-links.json" download>JSON</a> <span class="sz">14 KB</span></td></tr>
+<tr><td>network-nodes-2569</td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2569 (53 รายการ) งบ รายการโครงการ อ้างอิงเล่ม/หน้า PDF ฐานของยอดรวม และหมายเหตุการอ่านตัวเลข (พันธกิจใช้ถ้อยคำจากเล่ม 2570)</td><td class="num">53</td><td class="dl"><a href="data/network-nodes-2569.csv" download>CSV</a> <span class="sz">161 KB</span> · <a href="data/network-nodes-2569.json" download>JSON</a> <span class="sz">175 KB</span></td></tr>
+<tr><td>network-nodes</td><td>หน่วยงานและฮับในแผนภาพเครือข่าย ปีงบประมาณ 2570 (53 รายการ) พร้อมพันธกิจ งบ และอ้างอิงเล่ม/หน้า</td><td class="num">53</td><td class="dl"><a href="data/network-nodes.csv" download>CSV</a> <span class="sz">62 KB</span> · <a href="data/network-nodes.json" download>JSON</a> <span class="sz">72 KB</span></td></tr>
+<tr><td>law-agency-matrix</td><td>ตารางหน่วยงาน × กฎหมาย แต่ละข้อมีมาตรา/ข้อ และระดับหลักฐาน (ภาพ / อนุมาน / OCR)</td><td class="num">178</td><td class="dl"><a href="data/law-agency-matrix.csv" download>CSV</a> <span class="sz">137 KB</span> · <a href="data/law-agency-matrix.json" download>JSON</a> <span class="sz">71 KB</span></td></tr>
+<tr><td>law-file-index</td><td>ดัชนีไฟล์กฎหมาย 152 ไฟล์: ชื่อกฎหมาย ฉบับที่ ปี สถานะ รหัสไฟล์เดิม ราชกิจจาฯ เส้นทางไฟล์</td><td class="num">152</td><td class="dl"><a href="data/law-file-index.csv" download>CSV</a> <span class="sz">187 KB</span> · <a href="data/law-file-index.json" download>JSON</a> <span class="sz">214 KB</span></td></tr>
+<tr><td>law-findings</td><td>ข้อค้นพบหลักจากการอ่านตัวบท รวมจุดที่อำนาจซ้อนกัน</td><td class="num">27</td><td class="dl"><a href="data/law-findings.csv" download>CSV</a> <span class="sz">30 KB</span> · <a href="data/law-findings.json" download>JSON</a> <span class="sz">26 KB</span></td></tr>
+<tr><td>law-folders</td><td>โครงสร้างโฟลเดอร์ กฎหมาย-ระเบียบ-ประกาศ และจำนวนไฟล์</td><td class="num">11</td><td class="dl"><a href="data/law-folders.csv" download>CSV</a> <span class="sz">4 KB</span> · <a href="data/law-folders.json" download>JSON</a> <span class="sz">4 KB</span></td></tr>
+<tr><td>law-hierarchy</td><td>ลำดับชั้นกฎหมาย: ระเบียบบริหารราชการแผ่นดิน → พ.ร.บ.ปรับปรุงฯ → กฎกระทรวงแบ่งส่วนราชการ</td><td class="num">3</td><td class="dl"><a href="data/law-hierarchy.csv" download>CSV</a> <span class="sz">5 KB</span> · <a href="data/law-hierarchy.json" download>JSON</a> <span class="sz">5 KB</span></td></tr>
+<tr><td>law-instruments</td><td>การ์ดตัวบทหลักแต่ละฉบับ (ราชกิจจาฯ สาระสำคัญ ประเด็น)</td><td class="num">133</td><td class="dl"><a href="data/law-instruments.csv" download>CSV</a> <span class="sz">98 KB</span> · <a href="data/law-instruments.json" download>JSON</a> <span class="sz">58 KB</span></td></tr>
+<tr><td>law-missing</td><td>ตัวบทที่ยังขาด เรียงตามความสำคัญต่อโจทย์</td><td class="num">15</td><td class="dl"><a href="data/law-missing.csv" download>CSV</a> <span class="sz">9 KB</span> · <a href="data/law-missing.json" download>JSON</a> <span class="sz">9 KB</span></td></tr>
+<tr><td>law-ocr-errors</td><td>ตัวอย่างที่ OCR อ่านผิดและต้องเทียบกับภาพ</td><td class="num">8</td><td class="dl"><a href="data/law-ocr-errors.csv" download>CSV</a> <span class="sz">2 KB</span> · <a href="data/law-ocr-errors.json" download>JSON</a> <span class="sz">2 KB</span></td></tr>
+<tr><td>law-series</td><td>แต่ละชุดกฎหมายมีฉบับไหน ฉบับใหม่สุด และฉบับที่ไม่พบ</td><td class="num">13</td><td class="dl"><a href="data/law-series.csv" download>CSV</a> <span class="sz">5 KB</span> · <a href="data/law-series.json" download>JSON</a> <span class="sz">5 KB</span></td></tr>
+<tr><td>law-songkhla-timeline</td><td>ลำดับประกาศ คำสั่ง และข้อกำหนดชุดสถานการณ์ฉุกเฉินสงขลา 2568</td><td class="num">12</td><td class="dl"><a href="data/law-songkhla-timeline.csv" download>CSV</a> <span class="sz">5 KB</span> · <a href="data/law-songkhla-timeline.json" download>JSON</a> <span class="sz">5 KB</span></td></tr>
       </tbody>
     </table></div>
-    <p>สร้างเมื่อ 2026-10-08 ไฟล์ CSV ที่ไม่มีคำอธิบายในตารางเป็นฉบับแบนของไฟล์ JSON ชื่อเดียวกัน</p>
+    <p>สร้างเมื่อ 2026-10-08 · ไฟล์ CSV เป็นฉบับแบนของไฟล์ JSON ชื่อเดียวกัน</p>
    </div>
   </section>
 </main>
@@ -148,6 +139,8 @@ function route(){
 window.addEventListener('message',function(e){if(e.source===fr.network.contentWindow&&e.data&&typeof e.data.fs==='boolean'){document.body.classList.toggle('fs',e.data.fs);return}if(e.source===fr.network.contentWindow&&e.data&&e.data.route==='laws'){location.hash='#laws';return}if(e.source===fr.network.contentWindow&&e.data&&/^(2569|2570)$/.test(e.data.fyChanged)){try{history.replaceState(null,'','#network/'+e.data.fyChanged)}catch(x){}}});
 window.addEventListener('hashchange',route);
 route();
+var tabsEl=document.querySelector('.tabs');function tabsHint(){tabsEl.classList.toggle('more',tabsEl.scrollWidth-tabsEl.clientWidth-tabsEl.scrollLeft>4)}
+tabsEl.addEventListener('scroll',tabsHint,{passive:true});window.addEventListener('resize',tabsHint);tabsHint();
 })();
 </script>
 </body>
