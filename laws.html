@@ -19,7 +19,7 @@ html.embedded header.top .eyebrow{margin:0}
 /* Layout: one column reading page with a sticky tab bar; wide tables and diagrams scroll inside their own frames.
    Palette: cool slate paper, ink, a single teal for structure, four muted marks for how sure each citation is. */
 :root{
-  --bg:#f2f5f6; --panel:#ffffff; --panel2:#e9eef0; --ink:#14222a; --ink2:#3c4d57; --ink3:#66767f;
+  --bg:#f2f5f6; --panel:#ffffff; --panel2:#e9eef0; --ink:#14222a; --ink2:#3c4d57; --ink3:#56656e;
   --line:#cfd8dc; --accent:#0a5c6b; --accent2:#0f7a8c; --accent-soft:#d9eef1;
   --c-v:#1c7a52; --c-o:#2f5fb3; --c-r:#a8650a; --c-x:#7a4aa3;
   --warn-bg:#fbf0dd; --warn-ink:#6b4207;
@@ -227,7 +227,7 @@ table.m li .ref{white-space:normal}
 .fst.gap{color:var(--c-r);border-color:var(--c-r)}
 .fst.chk{color:var(--ink3);border-color:var(--ink3)}
 table.fieldcmp td:last-child{min-width:170px}
-.statline.fieldlink button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.statline.fieldlink button{font:inherit;color:var(--accent);background:none;border:0;padding:3px 0;margin:-3px 0;cursor:pointer;text-decoration:underline}
 /* phones: a fade says the tab row scrolls sideways */
 nav.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);mask-image:linear-gradient(to right,#000 80%,transparent)}
 </style>
@@ -239,7 +239,8 @@ nav.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);
   <p class="lede">หน่วยงานไหนมีอำนาจเรื่องน้ำ ตามกฎหมายฉบับไหน และอำนาจเหล่านั้นซ้อนกันตรงไหน</p>
 </header>
 
-<nav class="tabs" role="tablist" aria-label="หมวดเนื้อหา">
+<main id="main">
+<nav class="tabs" role="tablist" aria-label="หมวดเนื้อหา" data-panel-prefix="p-">
   <button role="tab" aria-selected="true" data-tab="overview">ข้อค้นพบ</button>
   <button role="tab" aria-selected="false" data-tab="matrix">หน่วยงาน × กฎหมาย</button>
   <button role="tab" aria-selected="false" data-tab="routes">เส้นทางอำนาจ</button>
@@ -326,6 +327,7 @@ nav.tabs.more{-webkit-mask-image:linear-gradient(to right,#000 80%,transparent);
 
 <section class="pane" id="p-laws" hidden></section>
 <section class="pane" id="p-gaps" hidden></section>
+</main>
 
 <footer>
   วิเคราะห์จากไฟล์ PDF ราชกิจจานุเบกษา อ่านด้วย OCR ภาษาไทยแล้วตรวจเลขมาตรา วันที่ และเล่ม/ตอนจากภาพหน้าจริง ไม่ใช่คำแนะนำทางกฎหมาย ก่อนอ้างในวิทยานิพนธ์ให้เปิดตัวบทฉบับที่แก้ไขล่าสุดจากระบบค้นหากฎหมายของสำนักงานคณะกรรมการกฤษฎีกาเทียบอีกครั้ง
@@ -1036,5 +1038,30 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-goto
 (function(){var n=document.querySelector('nav.tabs');if(!n)return;var f=function(){n.classList.toggle('more',n.scrollWidth-n.clientWidth-n.scrollLeft>4)};n.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);f()})();
 </script>
 
+
+<script>
+/* Accessible tabs (WAI-ARIA APG): links each tab to its panel, roving tabindex,
+   and Left/Right/Home/End keys. Works on top of the page's own show()/setTab(),
+   which stay the single source of truth for aria-selected. */
+(function(){
+  var list=document.querySelector('[role="tablist"]'); if(!list) return;
+  var PREFIX=list.getAttribute('data-panel-prefix')||'';
+  var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function(t){
+    var k=t.getAttribute('data-tab'), p=document.getElementById(PREFIX+k);
+    t.id=t.id||('tab-'+k);
+    if(p){t.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);}
+  });
+  function sync(){tabs.forEach(function(t){t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1})}
+  sync();
+  new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  list.addEventListener('keydown',function(e){
+    var i=tabs.indexOf(document.activeElement); if(i<0) return;
+    var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+    if(j===null) return;
+    e.preventDefault(); j=(j+tabs.length)%tabs.length; tabs[j].focus(); tabs[j].click();
+  });
+})();
+</script>
 </body>
 </html>

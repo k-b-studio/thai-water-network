@@ -377,7 +377,7 @@ html[data-year="2569"] [data-fy="2570"],html[data-year="2570"] [data-fy="2569"]{
 .ovr.top .ob i{background:var(--accent)}
 .ovr .on{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 .ovr .oa{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.5}
-.ovr .oa button,.k-f button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:2px}
+.ovr .oa button,.k-f button{font:inherit;color:inherit;background:none;border:0;padding:3px 0;margin:-3px 0;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:2px}
 .ovr .oa button:hover,.k-f button:hover{color:var(--accent)}
 .k-f{font-size:12px;color:var(--muted);margin-top:auto;padding-top:10px;line-height:1.5}
 .k-f button{color:var(--accent)}
@@ -446,7 +446,7 @@ button.diffrow:hover{background:var(--surface2)}
     <button type="button" data-fyb="2569" aria-pressed="true"><b>2569</b><small>ครอบคลุมน้ำท่วมหาดใหญ่</small></button>
     <button type="button" data-fyb="2570" aria-pressed="false"><b>2570</b><small>เล่มร่าง พ.ร.บ.</small></button>
   </div>
-  <nav class="nav" role="tablist" aria-label="มุมมอง">
+  <nav class="nav" role="tablist" aria-label="มุมมอง" data-panel-prefix="v-">
     <button role="tab" aria-selected="true" data-tab="home">ภาพรวม</button>
     <button role="tab" aria-selected="false" data-tab="graph">แผนภาพ</button>
     <button role="tab" aria-selected="false" data-tab="table">ตารางหน่วยงาน</button>
@@ -1629,5 +1629,30 @@ window.addEventListener('hashchange',function(){var m=(location.hash||'').match(
 })();
 </script>
 
+
+<script>
+/* Accessible tabs (WAI-ARIA APG): links each tab to its panel, roving tabindex,
+   and Left/Right/Home/End keys. Works on top of the page's own show()/setTab(),
+   which stay the single source of truth for aria-selected. */
+(function(){
+  var list=document.querySelector('[role="tablist"]'); if(!list) return;
+  var PREFIX=list.getAttribute('data-panel-prefix')||'';
+  var tabs=[].slice.call(list.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function(t){
+    var k=t.getAttribute('data-tab'), p=document.getElementById(PREFIX+k);
+    t.id=t.id||('tab-'+k);
+    if(p){t.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);}
+  });
+  function sync(){tabs.forEach(function(t){t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1})}
+  sync();
+  new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  list.addEventListener('keydown',function(e){
+    var i=tabs.indexOf(document.activeElement); if(i<0) return;
+    var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+    if(j===null) return;
+    e.preventDefault(); j=(j+tabs.length)%tabs.length; tabs[j].focus(); tabs[j].click();
+  });
+})();
+</script>
 </body>
 </html>
