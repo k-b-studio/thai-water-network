@@ -144,6 +144,19 @@
   {
    "name": "network-nodes.json",
    "bytes": 73636
+  },
+  {
+   "name": "law-gapfill-2569-12.json",
+   "bytes": 41334
+  },
+  {
+   "name": "law-gapfill-plans-2569-12.json",
+   "bytes": 25235
+  },
+  {
+   "name": "law-gapfill-plans-verify-2569-12.json",
+   "bytes": 65474
   }
- ]
+ ],
+ "gapfill": "2026-12-06: เพิ่มชั้นกฎหมายรายสาขา (law-gapfill-2569-12.json) เข้าหน้า laws.html ไฟล์ law-* อื่นยังเป็นสำรองของวันที่ 2026-10-07 · ชั้นแผน ปภ. ชาติและสงขลา (law-gapfill-plans-2569-12.json) เพิ่มวันเดียวกัน · ตรวจชั้นแผนกับไฟล์แผน ปภ.ช. 2564–2570 และแผน ปภ.จ.สงขลา ฉบับปรับปรุงครั้งที่ 1 (law-gapfill-plans-verify-2569-12.json) เพิ่มระดับหลักฐาน p พร้อมเลขหน้า"
 }
